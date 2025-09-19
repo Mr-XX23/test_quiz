@@ -1,0 +1,35 @@
+
+{
+  "name": "Quiz Agent",
+  "description": "Generates quizzes from a topic or prompt. Used by the SuperAgent orchestrator.",
+  "protocolVersion": "0.3.0",
+  "url": "http://localhost:4001",
+  "provider": { "organization": "Agentic Labs", "url": "https://agentic.example.com" },
+  "version": "1.0.0",
+  "documentationUrl": "https://agentic.example.com/docs/quiz-agent",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": true,
+    "stateTransitionHistory": true
+  },
+  "authentication": { "schemes": [], "credentials": null },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "generate_quiz",
+      "name": "Generate Quiz",
+      "description": "Generate a multi-question quiz from a prompt or topic.",
+      "action": "/actions/generate_quiz",
+      "tags": ["quiz", "assessment", "generate_quiz"],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "examples": [
+        {
+          "input": { "topic": "ML/AI", "prompt": "Explain supervised learning" },
+          "output": { "questions": [{ "q": "..." }] }
+        }
+      ]
+    }
+  ]
+}
